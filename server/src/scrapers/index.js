@@ -5,6 +5,8 @@
 
 import { v4 as uuidv4 } from 'uuid';
 import { getDb } from '../db/database.js';
+
+// Original scrapers
 import { scrapeGreenhouse } from './greenhouse.js';
 import { scrapeLever } from './lever.js';
 import { scrapeAshby } from './ashby.js';
@@ -12,13 +14,64 @@ import { scrapeWorkable } from './workable.js';
 import { scrapeGem } from './gem.js';
 import { scrapeDover } from './dover.js';
 
+// New scrapers — Enterprise ATS
+import { scrapeWorkday } from './workday.js';
+import { scrapeIcims } from './icims.js';
+import { scrapeSmartRecruiters } from './smartrecruiters.js';
+import { scrapeTaleo } from './taleo.js';
+import { scrapeJobvite } from './jobvite.js';
+import { scrapeAdp } from './adp.js';
+import { scrapeBamboohr } from './bamboohr.js';
+import { scrapeBrassring } from './brassring.js';
+import { scrapeBreezyhr } from './breezyhr.js';
+import { scrapeBullhorn } from './bullhorn.js';
+import { scrapeJazzhr } from './jazzhr.js';
+import { scrapeJobdiva } from './jobdiva.js';
+import { scrapeSuccessFactors } from './successfactors.js';
+
+// New scrapers — Modern/Startup ATS
+import { scrapePolymer } from './polymer.js';
+import { scrapeKula } from './kula.js';
+import { scrapeRippling } from './rippling.js';
+import { scrapeGusto } from './gusto-ats.js';
+import { scrapeTeamtailor } from './teamtailor.js';
+import { scrapePinpoint } from './pinpoint.js';
+import { scrapeRecruitee } from './recruitee.js';
+import { scrapePersonio } from './personio.js';
+
 const SCRAPERS = {
+  // --- Modern Tech ATS (Best API support) ---
   greenhouse: scrapeGreenhouse,
   lever: scrapeLever,
   ashby: scrapeAshby,
   workable: scrapeWorkable,
   gem: scrapeGem,
   dover: scrapeDover,
+
+  // --- Enterprise ATS ---
+  workday: scrapeWorkday,
+  icims: scrapeIcims,
+  smartrecruiters: scrapeSmartRecruiters,
+  taleo: scrapeTaleo,
+  jobvite: scrapeJobvite,
+  adp: scrapeAdp,
+  bamboohr: scrapeBamboohr,
+  brassring: scrapeBrassring,
+  breezyhr: scrapeBreezyhr,
+  bullhorn: scrapeBullhorn,
+  jazzhr: scrapeJazzhr,
+  jobdiva: scrapeJobdiva,
+  successfactors: scrapeSuccessFactors,
+
+  // --- Modern/Startup ATS ---
+  polymer: scrapePolymer,
+  kula: scrapeKula,
+  rippling: scrapeRippling,
+  gusto: scrapeGusto,
+  teamtailor: scrapeTeamtailor,
+  pinpoint: scrapePinpoint,
+  recruitee: scrapeRecruitee,
+  personio: scrapePersonio,
 };
 
 /**
